@@ -21,6 +21,12 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES
 
+packages:
+  HPCore:
+    path: Packages/HPCore
+  HPDesign:
+    path: Packages/HPDesign
+
 targets:
   HatePlate:
     type: application
@@ -28,6 +34,9 @@ targets:
     sources:
       - path: App
       - path: Resources
+    dependencies:
+      - package: HPCore
+      - package: HPDesign
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hatehisoka.hateplate

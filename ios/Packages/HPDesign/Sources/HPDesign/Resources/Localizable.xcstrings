@@ -1,0 +1,276 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "macro.a11y %@ %@ %@" : {
+      "comment" : "VoiceOver for a macro card: name, eaten grams, target grams",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ of %3$@ g"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@ з %3$@ г"
+          }
+        }
+      }
+    },
+    "macro.carbs" : {
+      "comment" : "Macro name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carbs"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вуглеводи"
+          }
+        }
+      }
+    },
+    "macro.fat" : {
+      "comment" : "Macro name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fat"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жири"
+          }
+        }
+      }
+    },
+    "macro.protein" : {
+      "comment" : "Macro name",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protein"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Білки"
+          }
+        }
+      }
+    },
+    "macro.target %@" : {
+      "comment" : "Macro card: daily target in grams, e.g. '/ 120 g'",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %@ g"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/ %@ г"
+          }
+        }
+      }
+    },
+    "plate.a11y.label" : {
+      "comment" : "VoiceOver label of the decorative plate logo button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hatePlate plate"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тарілка hatePlate"
+          }
+        }
+      }
+    },
+    "quip.shattered" : {
+      "comment" : "Ironic toast after the plate easter egg shatters (approved quip)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For luck. Probably."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На щастя. Мабуть."
+          }
+        }
+      }
+    },
+    "ring.a11y.label %@ %@" : {
+      "comment" : "VoiceOver label of the calorie ring: eaten kcal, target kcal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eaten %1$@ of %2$@ kcal"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З'їдено %1$@ з %2$@ ккал"
+          }
+        }
+      }
+    },
+    "ring.a11y.value.left %@" : {
+      "comment" : "VoiceOver value of the calorie ring: kcal remaining",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kcal left"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Залишилось %@ ккал"
+          }
+        }
+      }
+    },
+    "ring.a11y.value.over %@" : {
+      "comment" : "VoiceOver value of the calorie ring: kcal above target",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kcal over"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Понад норму на %@ ккал"
+          }
+        }
+      }
+    },
+    "ring.caption.left" : {
+      "comment" : "Under the calorie ring number: kcal remaining today",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "залишилось"
+          }
+        }
+      }
+    },
+    "ring.caption.over" : {
+      "comment" : "Under the calorie ring number: kcal above today's target",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "over"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "понад норму"
+          }
+        }
+      }
+    },
+    "ruler.done" : {
+      "comment" : "Button that closes the number keyboard on the ruler",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
+          }
+        }
+      }
+    },
+    "ruler.hint" : {
+      "comment" : "VoiceOver hint for the ruler: how to change the value",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe up or down to adjust. Double-tap to type a value."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проведіть угору чи вниз, щоб змінити. Двічі торкніться, щоб ввести число."
+          }
+        }
+      }
+    },
+    "unit.kcal" : {
+      "comment" : "Unit: kilocalories, short",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kcal"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ккал"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
