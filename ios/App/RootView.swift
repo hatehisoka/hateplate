@@ -1,6 +1,7 @@
+import HPDesign
 import SwiftUI
 
-/// Placeholder root screen (M0). Replaced by the tab navigation in M1.
+/// Placeholder root screen with the plate logo. Replaced by the tab navigation (UI-02).
 struct RootView: View {
   @State private var showsDiagnostics = false
 
@@ -12,7 +13,8 @@ struct RootView: View {
             showsDiagnostics = true
           } label: {
             Image(systemName: "stethoscope")
-            .frame(minWidth: 44, minHeight: 44)
+              .frame(minWidth: 44, minHeight: 44)
+              .contentShape(.rect)
           }
           .accessibilityLabel(
             Text("spike.open", comment: "Debug button: opens device capability checks")
@@ -32,9 +34,10 @@ struct RootView: View {
           "root.placeholder.title",
           comment: "App name shown on the placeholder screen before the real UI exists"
         )
-        .fontDesign(.serif)
+        .hpLargeTitle()
       } icon: {
-        Image(systemName: "fork.knife")
+        PlateView()
+          .frame(width: 96)
       }
     } description: {
       Text(

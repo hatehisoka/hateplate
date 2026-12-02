@@ -235,6 +235,24 @@
         }
       }
     },
+    "ruler.edit" : {
+      "comment" : "VoiceOver action on the ruler: type the value with the keyboard",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter value"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ввести число"
+          }
+        }
+      }
+    },
     "ruler.hint" : {
       "comment" : "VoiceOver hint for the ruler: how to change the value",
       "extractionState" : "manual",

@@ -32,9 +32,15 @@ public struct Toast: Identifiable, Equatable, Sendable {
     lhs.id == rhs.id
   }
 
-  /// How long the toast stays: longer when there is something to tap.
-  public var duration: Duration {
-    action == nil ? .seconds(2.5) : .seconds(5)
+  /// How long the toast stays: longer when there is something to tap, and longer still with
+  /// VoiceOver or Switch Control, so interactive content doesn't vanish before it's reached.
+  public func duration(assistiveTechnology: Bool = false) -> Duration {
+    switch (action != nil, assistiveTechnology) {
+    case (false, false): .seconds(2.5)
+    case (false, true): .seconds(5)
+    case (true, false): .seconds(5)
+    case (true, true): .seconds(10)
+    }
   }
 }
 

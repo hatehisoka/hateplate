@@ -12,6 +12,7 @@ public struct RulerView: View {
   @State private var isEditing = false
   @State private var draft: Double?
   @FocusState private var fieldFocused: Bool
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   /// Ticks drawn per Canvas, so 2,200 weight ticks never become 2,200 views.
   private static let ticksPerChunk = 50
@@ -33,7 +34,8 @@ public struct RulerView: View {
       ruler
     }
     .hpHaptic(.selection, trigger: value)
-    .accessibilityElement(children: .ignore)
+    // While typing, VoiceOver must reach the text field itself.
+    .accessibilityElement(children: isEditing ? .contain : .ignore)
     .accessibilityLabel(Text(title))
     .accessibilityValue(Text(verbatim: "\(formatted(value)) \(String(localized: unit))"))
     .accessibilityHint(Text(L10n.resource("ruler.hint")))
@@ -45,7 +47,7 @@ public struct RulerView: View {
       @unknown default: break
       }
     }
-    .accessibilityAction { beginEditing() }
+    .accessibilityAction(named: Text(L10n.resource("ruler.edit"))) { beginEditing() }
   }
 
   // MARK: Number
@@ -58,8 +60,9 @@ public struct RulerView: View {
         }
         .focused($fieldFocused)
         .multilineTextAlignment(.center)
-        .fixedSize()
         .hpBigNumber()
+        .lineLimit(1)
+        .minimumScaleFactor(0.5)
         .onSubmit(endEditing)
         #if os(iOS)
           .keyboardType(scale.decimals > 0 ? .decimalPad : .numberPad)
@@ -74,6 +77,8 @@ public struct RulerView: View {
         Button(action: beginEditing) {
           Text(formatted(value))
             .hpBigNumber()
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
             .contentTransition(.numericText(value: value))
         }
         .buttonStyle(.plain)
@@ -99,7 +104,7 @@ public struct RulerView: View {
 
   private func commit(_ newValue: Double) {
     value = scale.snapped(newValue)
-    withAnimation(.snappy) {
+    withAnimation(reduceMotion ? nil : .snappy) {
       position.scrollTo(x: Double(scale.index(for: value)) * scale.spacing)
     }
   }

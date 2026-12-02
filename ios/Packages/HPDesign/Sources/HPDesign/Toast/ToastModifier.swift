@@ -1,7 +1,7 @@
 import SwiftUI
 
 extension View {
-  /// Shows `toast` at the top, announces it to VoiceOver and hides it after `Toast.duration`.
+  /// Shows `toast` at the top, announces it to VoiceOver and hides it after `Toast.duration(assistiveTechnology:)`.
   public func hpToast(_ toast: Binding<Toast?>) -> some View {
     modifier(ToastModifier(toast: toast))
   }
@@ -10,6 +10,8 @@ extension View {
 struct ToastModifier: ViewModifier {
   @Binding var toast: Toast?
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+  @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
 
   func body(content: Content) -> some View {
     content
@@ -23,7 +25,7 @@ struct ToastModifier: ViewModifier {
           .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
           .task(id: toast.id) {
             AccessibilityNotification.Announcement(String(localized: toast.message)).post()
-            try? await Task.sleep(for: toast.duration)
+            try? await Task.sleep(for: toast.duration(assistiveTechnology: voiceOver || switchControl))
             guard !Task.isCancelled, self.toast?.id == toast.id else { return }
             self.toast = nil
           }
@@ -38,26 +40,32 @@ private struct ToastCapsule: View {
   let onAction: () -> Void
 
   var body: some View {
-    HStack(spacing: 12) {
-      if toast.style == .warning {
-        Image(systemName: "exclamationmark.circle")
-          .foregroundStyle(HPColor.over)
-          .accessibilityHidden(true)
-      }
-      message
-      if let action = toast.action {
-        Button(action: onAction) {
-          Text(action.title)
-            .fontWeight(.semibold)
-            .frame(minHeight: 44)
-        }
-        .tint(HPColor.accent)
-      }
+    ViewThatFits(in: .horizontal) {
+      HStack(spacing: 12) { content }
+      VStack(spacing: 4) { content }
     }
     .padding(.horizontal, 20)
     .padding(.vertical, toast.action == nil ? 12 : 0)
     .frame(minHeight: 44)
-    .background(.regularMaterial, in: .capsule)
+    // A capsule for one line (radius = half of 44 pt), a rounded card when text wraps at AX sizes.
+    .background(.regularMaterial, in: .rect(cornerRadius: 22))
+  }
+
+  @ViewBuilder private var content: some View {
+    if toast.style == .warning {
+        Image(systemName: "exclamationmark.circle")
+          .foregroundStyle(HPColor.over)
+          .accessibilityHidden(true)
+    }
+    message
+    if let action = toast.action {
+      Button(action: onAction) {
+        Text(action.title)
+          .fontWeight(.semibold)
+          .frame(minHeight: 44)
+      }
+      .tint(HPColor.accent)
+    }
   }
 
   @ViewBuilder private var message: some View {

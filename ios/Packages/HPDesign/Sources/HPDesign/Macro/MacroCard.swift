@@ -66,6 +66,8 @@ private struct ProgressBar: View {
 
   let tint: Color
 
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
   var body: some View {
     Capsule()
       .fill(HPColor.track)
@@ -77,7 +79,7 @@ private struct ProgressBar: View {
             .frame(width: proxy.size.width * fraction)
         }
       }
-      .animation(.spring, value: fraction)
+      .animation(reduceMotion ? nil : .spring, value: fraction)
   }
 }
 
