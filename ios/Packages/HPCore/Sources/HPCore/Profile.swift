@@ -46,9 +46,11 @@ public struct Profile: Sendable, Hashable, Codable {
     copy.heightCm = ProfileLimits.clamp(heightCm, to: ProfileLimits.heightCm)
     copy.weightKg = ProfileLimits.clampWeight(weightKg)
     if var custom = copy.custom {
-      custom.kcal = ProfileLimits.clamp(custom.kcal, to: ProfileLimits.customKcal)
-      custom.proteinG = custom.proteinG.map {
-        ProfileLimits.clamp($0, to: ProfileLimits.customProteinG)
+      // 0 (or less) means "not set" and falls back to the formula, so it is not clamped up.
+      custom.kcal =
+        custom.kcal > 0 ? ProfileLimits.clamp(custom.kcal, to: ProfileLimits.customKcal) : 0
+      custom.proteinG = custom.proteinG.flatMap {
+        $0 > 0 ? ProfileLimits.clamp($0, to: ProfileLimits.customProteinG) : nil
       }
       copy.custom = custom
     }

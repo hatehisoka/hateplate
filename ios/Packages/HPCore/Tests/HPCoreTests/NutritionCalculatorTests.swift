@@ -78,6 +78,20 @@ struct NutritionCalculatorTests {
     #expect(targets.carbsG == 204)
   }
 
+  @Test func customValuesAreClampedToLimits() {
+    var profile = Profile.default
+    profile.custom = CustomTargets(kcal: 100_000, proteinG: 5)
+    let targets = NutritionCalculator.targets(for: profile)
+    #expect(targets.kcal == 6000)
+    #expect(targets.proteinG == 20)
+  }
+
+  @Test func corruptWeightDoesNotCrash() {
+    var profile = Profile.default
+    profile.weightKg = .infinity
+    #expect(NutritionCalculator.targets(for: profile).kcal > 0)
+  }
+
   @Test func carbsNeverNegative() {
     var profile = Profile.default
     profile.custom = CustomTargets(kcal: 800, proteinG: 400)

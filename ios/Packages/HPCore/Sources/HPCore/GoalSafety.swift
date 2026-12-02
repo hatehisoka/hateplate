@@ -31,6 +31,8 @@ public enum GoalSafety {
   /// Problems with the suggestion for this profile; empty means it may be offered to the user.
   public static func issues(_ suggestion: GoalSuggestion, for profile: Profile) -> [GoalSafetyIssue]
   {
+    // Clamped, so weight is finite and ≥ 30 kg and every comparison below is meaningful.
+    let profile = profile.clamped()
     var issues: [GoalSafetyIssue] = []
     let minimum = NutritionCalculator.safeMinimumKcal(for: profile.sex)
     let maintenance = NutritionCalculator.tdee(profile)
@@ -42,11 +44,12 @@ public enum GoalSafety {
     if kcal < maintenance * (1 - maxDeficit) {
       issues.append(.deficitOver20Percent)
     }
-    // A small person's maintenance can sit below the minimum; measure the surplus from whichever is higher.
+    // Deliberate deviation from "surplus > 15% of maintenance": when maintenance × 1.15 is
+    // below the safe minimum, no goal could satisfy both rules, so the surplus is measured
+    // from the minimum instead (pinned by GoalSafetyTests.tinyMaintenanceStillAllowsMinimum).
     if kcal > max(maintenance, Double(minimum)) * (1 + maxSurplus) {
       issues.append(.surplusOver15Percent)
     }
-    guard profile.weightKg > 0 else { return issues + [.proteinOutOfRange] }
     if !proteinPerKg.contains(Double(suggestion.proteinG) / profile.weightKg) {
       issues.append(.proteinOutOfRange)
     }

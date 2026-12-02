@@ -11,8 +11,10 @@ public enum ProfileLimits {
   public static let itemGrams: ClosedRange<Double> = 1...3000
 
   /// Rounds to the 0.1 kg step, then clamps to `weightKg` (PWA 1.2 `clamp(roundTo(n, 1), …)`).
+  /// A non-finite weight (corrupt import) becomes the lower bound instead of propagating NaN.
   public static func clampWeight(_ kg: Double) -> Double {
-    clamp(roundTo(kg, decimals: 1), to: weightKg)
+    guard kg.isFinite else { return weightKg.lowerBound }
+    return clamp(roundTo(kg, decimals: 1), to: weightKg)
   }
 
   /// PWA 1.2 `roundTo`: multiplies by 10^decimals so 72.35 → 72.4 (dividing by 0.1 would give 72.3).

@@ -31,11 +31,13 @@ public enum NutritionCalculator {
     Int(jsRound(profile.weightKg * profile.goal.proteinPerKg))
   }
 
-  /// Targets for the profile; custom calories/protein win when set and positive.
+  /// Targets for the profile; custom calories/protein win when set and positive. The profile
+  /// is clamped first, so out-of-range or corrupt values never reach the math.
   public static func targets(for profile: Profile) -> DailyTargets {
-    let customKcal = profile.custom.map(\.kcal).flatMap { $0 > 0 ? $0 : nil }
+    let profile = profile.clamped()
+    let customKcal = profile.custom.flatMap { $0.kcal > 0 ? $0.kcal : nil }
     let kcal = customKcal ?? computedKcal(profile)
-    let customProtein = profile.custom?.proteinG.flatMap { $0 > 0 ? $0 : nil }
+    let customProtein = profile.custom?.proteinG
     let protein = customProtein ?? autoProteinG(profile)
     let fat = Int(jsRound(max(profile.weightKg * 0.9, Double(kcal) * 0.25 / 9)))
     let carbs = max(0, Int(jsRound(Double(kcal - protein * 4 - fat * 9) / 4)))
