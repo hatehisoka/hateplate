@@ -1,0 +1,14 @@
+{
+  "name": "hateplate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "hatePlate — рахує калорії по фото їжі",
+  "scripts": {
+    "dev": "node --env-file=.env server.mjs",
+    "deploy": "npx vercel --prod"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template (M0-6): replace __REPO__ with the absolute repo path, copy to ~/Library/LaunchAgents/,
+     then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.hatehisoka.hateplate.reinstall.plist -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.hatehisoka.hateplate.reinstall</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>__REPO__/scripts/install-device.sh</string>
+  </array>
+  <key>StartInterval</key><integer>518400</integer>
+  <key>StandardOutPath</key><string>/tmp/hateplate-reinstall.log</string>
+  <key>StandardErrorPath</key><string>/tmp/hateplate-reinstall.log</string>
+</dict>
+</plist>
