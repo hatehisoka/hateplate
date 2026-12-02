@@ -27,7 +27,4 @@ public enum HPColor {
     public static let track = Color(nsColor: .quaternaryLabelColor)
   #endif
 
-  /// The plate's muted purple sprigs (`backend/public/plate.js`). The one literal color the
-  /// design system allows, used only by the plate.
-  static let plateOrnament = Color(red: 0x8A / 255, green: 0x63 / 255, blue: 0xA8 / 255)
 }
