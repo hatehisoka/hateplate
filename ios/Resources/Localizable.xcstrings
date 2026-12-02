@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "root.placeholder.subtitle" : {
+      "comment" : "Subtitle on the placeholder screen: the app is being rebuilt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The native version is on its way."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нативна версія вже в дорозі."
+          }
+        }
+      }
+    },
+    "root.placeholder.title" : {
+      "comment" : "App name shown on the placeholder screen before the real UI exists",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hatePlate"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hatePlate"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

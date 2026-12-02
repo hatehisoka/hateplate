@@ -1,0 +1,5 @@
+// Shared build settings for all configurations.
+// DEVELOPMENT_TEAM is personal (free Personal Team) and lives in Local.xcconfig, which is not committed.
+// Create it with `scripts/setup-signing.sh` after the iPhone has been connected to Xcode once.
+
+#include? "Local.xcconfig"
