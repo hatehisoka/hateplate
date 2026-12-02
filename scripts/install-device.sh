@@ -1,14 +1,26 @@
 #!/bin/bash
 # Builds and installs hatePlate on the user's iPhone (Wi-Fi or cable) and launches it.
 # Used by /install and by the launchd job that re-signs the app every 6 days (free Personal Team = 7-day signature).
-# NOTE (M0): verify device discovery against `xcrun devicectl list devices` on the real machine and adjust if needed.
+# Needs a signing team first (scripts/setup-signing.sh) and an iPhone paired with this Mac once by cable.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$ROOT/build/logs"
+
+# xcrun devicectl needs full Xcode; fall back to /Applications/Xcode.app if xcode-select points at Command Line Tools.
+if ! xcrun --find devicectl >/dev/null 2>&1 && [ -d /Applications/Xcode.app ]; then
+  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+fi
 SCHEME="${SCHEME:-HatePlate}"
 BUNDLE_ID="${BUNDLE_ID:-com.hatehisoka.hateplate}"
 APP="$ROOT/build/DerivedData/Build/Products/Debug-iphoneos/$SCHEME.app"
 
 notify() { osascript -e "display notification \"$1\" with title \"hatePlate\"" >/dev/null 2>&1 || true; }
+
+if ! grep -qs '^DEVELOPMENT_TEAM *= *[A-Z0-9]' "$ROOT/ios/Config/Local.xcconfig"; then
+  echo "No signing team yet. Run scripts/setup-signing.sh first (see docs/PROGRESS.md)."
+  notify "Немає команди підпису — див. docs/PROGRESS.md"
+  exit 1
+fi
 
 # 1. Find the iPhone (CoreDevice identifier)
 DEVICE_ID="${DEVICE_ID:-}"
