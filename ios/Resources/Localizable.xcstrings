@@ -1,0 +1,294 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "root.placeholder.subtitle" : {
+      "comment" : "Subtitle on the placeholder screen: the app is being rebuilt",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The native version is on its way."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нативна версія вже в дорозі."
+          }
+        }
+      }
+    },
+    "root.placeholder.title" : {
+      "comment" : "App name shown on the placeholder screen before the real UI exists",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hatePlate"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hatePlate"
+          }
+        }
+      }
+    },
+    "spike.foundationModels.availability" : {
+      "comment" : "Debug row label: is the on-device model available",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Availability"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступність"
+          }
+        }
+      }
+    },
+    "spike.foundationModels.available" : {
+      "comment" : "Debug value: on-device model is available",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступна"
+          }
+        }
+      }
+    },
+    "spike.foundationModels.unavailable %@" : {
+      "comment" : "Debug value: on-device model unavailable, %@ is a technical reason",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unavailable: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступна: %@"
+          }
+        }
+      }
+    },
+    "spike.notifications.content" : {
+      "comment" : "Text of the test notification",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local notifications work."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальні сповіщення працюють."
+          }
+        }
+      }
+    },
+    "spike.notifications.denied" : {
+      "comment" : "Debug value: user denied notifications",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не дозволено"
+          }
+        }
+      }
+    },
+    "spike.notifications.failed" : {
+      "comment" : "Debug value: scheduling the notification failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not schedule"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося запланувати"
+          }
+        }
+      }
+    },
+    "spike.notifications.scheduled" : {
+      "comment" : "Debug value: test notification will arrive in 5 seconds",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrives in 5 s — lock the phone"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прийде за 5 с — заблокуйте телефон"
+          }
+        }
+      }
+    },
+    "spike.notifications.status" : {
+      "comment" : "Debug row label: notification test status",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стан"
+          }
+        }
+      }
+    },
+    "spike.notifications.test" : {
+      "comment" : "Debug button: schedule a test notification",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send test notification"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Надіслати тестове сповіщення"
+          }
+        }
+      }
+    },
+    "spike.notifications.unknown" : {
+      "comment" : "Debug value: notification test not run yet",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not checked"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не перевірено"
+          }
+        }
+      }
+    },
+    "spike.open" : {
+      "comment" : "Debug button: opens device capability checks",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capability check"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка можливостей"
+          }
+        }
+      }
+    },
+    "spike.section.foundationModels" : {
+      "comment" : "Debug section header: Apple on-device model",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On-device model"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Модель на пристрої"
+          }
+        }
+      }
+    },
+    "spike.section.notifications" : {
+      "comment" : "Debug section header: local notifications",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local notifications"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальні сповіщення"
+          }
+        }
+      }
+    },
+    "spike.title" : {
+      "comment" : "Debug screen title: device capability checks",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capability check"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка можливостей"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

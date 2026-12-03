@@ -1,0 +1,50 @@
+# Tests on every PR and on main: Swift packages (macOS) and the backend (node --test).
+# macos-26 is a standard runner (free for public repos); its newest Xcode is 26.6, enough for iOS 26 packages.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  packages:
+    name: Swift packages
+    runs-on: macos-26
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - name: Toolchain
+        run: swift --version
+      - name: Test every package in ios/Packages
+        run: |
+          shopt -s nullglob
+          manifests=(ios/Packages/*/Package.swift)
+          if [ ${#manifests[@]} -eq 0 ]; then
+            echo "No packages yet."
+            exit 0
+          fi
+          for manifest in "${manifests[@]}"; do
+            pkg="$(dirname "$manifest")"
+            echo "::group::swift test $pkg"
+            swift test --package-path "$pkg"
+            echo "::endgroup::"
+          done
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: node --test
+        working-directory: backend
+        run: |
+          node --version
+          node --test

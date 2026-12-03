@@ -29,3 +29,6 @@ eval/dataset/photos/
 
 # IDE
 .idea/
+
+# Personal signing team (scripts/setup-signing.sh)
+ios/Config/Local.xcconfig

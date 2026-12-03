@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Template (M0-6): replace __REPO__ with the absolute repo path, copy to ~/Library/LaunchAgents/,
-     then: launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.hatehisoka.hateplate.reinstall.plist -->
+<!-- Template: scripts/launchd/setup.sh replaces __REPO__ and __HOME__, copies it to ~/Library/LaunchAgents/ and loads it.
+     Re-signs and reinstalls hatePlate every 6 days (free Personal Team signature lasts 7). -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -8,11 +8,14 @@
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
-    <string>-lc</string>
     <string>__REPO__/scripts/install-device.sh</string>
   </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
   <key>StartInterval</key><integer>518400</integer>
-  <key>StandardOutPath</key><string>/tmp/hateplate-reinstall.log</string>
-  <key>StandardErrorPath</key><string>/tmp/hateplate-reinstall.log</string>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/hateplate-reinstall.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/hateplate-reinstall.log</string>
 </dict>
 </plist>
