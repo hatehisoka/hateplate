@@ -1,8 +1,9 @@
 import Foundation
 
-/// Input limits for the profile and custom targets, taken from PWA 1.2.
+/// Input limits for the profile and custom targets, taken from PWA 1.2, except age: adults only
+/// (18+, decided 2026-12-03), so a younger age imported from the PWA is raised to 18.
 public enum ProfileLimits {
-  public static let ageYears: ClosedRange<Int> = 14...100
+  public static let ageYears: ClosedRange<Int> = 18...100
   public static let heightCm: ClosedRange<Int> = 120...230
   public static let weightKg: ClosedRange<Double> = 30...250
   public static let weightStepKg: Double = 0.1

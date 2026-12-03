@@ -6,7 +6,7 @@ struct RulerScaleTests {
   @Test func weightScaleSize() {
     #expect(RulerScale.weightKg.lastIndex == 2200)
     #expect(RulerScale.heightCm.lastIndex == 110)
-    #expect(RulerScale.ageYears.lastIndex == 86)
+    #expect(RulerScale.ageYears.lastIndex == 82)
   }
 
   @Test func weightValuesAndIndices() {
@@ -38,9 +38,22 @@ struct RulerScaleTests {
     #expect(RulerScale.heightCm.tickKind(at: 5) == .mid)
     #expect(RulerScale.heightCm.tickKind(at: 7) == .minor)
     #expect(RulerScale.ageYears.tickKind(at: 0) == .minor)
-    #expect(RulerScale.ageYears.tickKind(at: 1) == .major)
-    #expect(RulerScale.ageYears.isLabeled(1))
+    #expect(RulerScale.ageYears.tickKind(at: 2) == .major)
+    #expect(RulerScale.ageYears.isLabeled(2))
     #expect(!RulerScale.ageYears.isLabeled(0))
+  }
+
+  /// Weight clicks only when crossing a whole kilogram, in both directions.
+  @Test func weightHapticOnWholeKilograms() {
+    let scale = RulerScale.weightKg
+    #expect(scale.hapticStep(for: 71.1) == scale.hapticStep(for: 71.9))
+    #expect(scale.hapticStep(for: 71.9) != scale.hapticStep(for: 72.0))
+    #expect(scale.hapticStep(for: 72.0) == scale.hapticStep(for: 72.9))
+  }
+
+  @Test func heightAndAgeHapticOnEveryTick() {
+    #expect(RulerScale.heightCm.hapticStep(for: 178) != RulerScale.heightCm.hapticStep(for: 179))
+    #expect(RulerScale.ageYears.hapticStep(for: 30) != RulerScale.ageYears.hapticStep(for: 31))
   }
 
   @Test func offsetsSnapToTicks() {

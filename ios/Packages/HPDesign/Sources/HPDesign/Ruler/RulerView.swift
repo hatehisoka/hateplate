@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Ruler input (UI-03), like the Health app: big New York number, horizontal scale under a
-/// purple needle, a selection haptic on every tick, tap the number to type a value.
+/// purple needle, a selection haptic on every tick (whole kilograms on weight), tap the number to type a value.
 public struct RulerView: View {
   private let title: LocalizedStringResource
   @Binding private var value: Double
@@ -33,7 +33,7 @@ public struct RulerView: View {
       numberRow
       ruler
     }
-    .hpHaptic(.selection, trigger: value)
+    .hpHaptic(.selection, trigger: scale.hapticStep(for: value))
     // While typing, VoiceOver must reach the text field itself.
     .accessibilityElement(children: isEditing ? .contain : .ignore)
     .accessibilityLabel(Text(title))
@@ -185,11 +185,18 @@ private struct RulerPreview: View {
 
   var body: some View {
     VStack(spacing: 40) {
-      RulerView(title: "Weight", value: $weight, scale: .weightKg, unit: "kg")
-      RulerView(title: "Height", value: $height, scale: .heightCm, unit: "cm")
+      RulerView(title: .verbatim("Weight"), value: $weight, scale: .weightKg, unit: .verbatim("kg"))
+      RulerView(title: .verbatim("Height"), value: $height, scale: .heightCm, unit: .verbatim("cm"))
     }
     .padding(.vertical)
     .background(HPColor.background)
+  }
+}
+
+extension LocalizedStringResource {
+  /// Preview-only labels: built from a `String`, so Xcode doesn't extract them into the catalog.
+  fileprivate static func verbatim(_ text: String) -> LocalizedStringResource {
+    LocalizedStringResource(stringLiteral: text)
   }
 }
 

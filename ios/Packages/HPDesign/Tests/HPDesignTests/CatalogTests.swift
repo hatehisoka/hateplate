@@ -39,7 +39,11 @@ struct CatalogTests {
     #expect(quip.localizations["en"]?.stringUnit.value == "For luck. Probably.")
   }
 
-  @Test(arguments: [("uk", "Білки"), ("en", "Protein")])
+  /// SwiftPM in Xcode 26.6 (CI) copies the `.xcstrings` file instead of compiling it, so there
+  /// is nothing to resolve there; Xcode 27 compiles it and runs this test.
+  @Test(
+    .enabled(if: Bundle.module.path(forResource: "Localizable", ofType: "xcstrings") == nil),
+    arguments: [("uk", "Білки"), ("en", "Protein")])
   func compiledBundleResolvesLanguage(language: String, expected: String) throws {
     let path = try #require(Bundle.module.path(forResource: language, ofType: "lproj"))
     let bundle = try #require(Bundle(path: path))

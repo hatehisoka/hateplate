@@ -15,10 +15,12 @@ public struct RulerScale: Hashable, Sendable {
   public let labelEvery: Int
   /// Distance between ticks, points.
   public let spacing: Double
+  /// Ticks per selection haptic: 1 on every tick, 10 on weight so it clicks on whole kilograms.
+  public let hapticEvery: Int
 
   public init(
     range: ClosedRange<Double>, step: Double, decimals: Int, midEvery: Int?, majorEvery: Int,
-    labelEvery: Int, spacing: Double
+    labelEvery: Int, spacing: Double, hapticEvery: Int = 1
   ) {
     self.range = range
     self.step = step
@@ -27,18 +29,20 @@ public struct RulerScale: Hashable, Sendable {
     self.majorEvery = majorEvery
     self.labelEvery = labelEvery
     self.spacing = spacing
+    self.hapticEvery = hapticEvery
   }
 
-  /// PWA 1.2 `RULERS` presets (limits match `HPCore.ProfileLimits`).
+  /// PWA 1.2 `RULERS` presets (limits match `HPCore.ProfileLimits`; age is 18+, the weight
+  /// haptic fires on whole kilograms only).
   public static let ageYears = RulerScale(
-    range: 14...100, step: 1, decimals: 0, midEvery: nil, majorEvery: 5, labelEvery: 5,
+    range: 18...100, step: 1, decimals: 0, midEvery: nil, majorEvery: 5, labelEvery: 5,
     spacing: 14)
   public static let heightCm = RulerScale(
     range: 120...230, step: 1, decimals: 0, midEvery: 5, majorEvery: 10, labelEvery: 10,
     spacing: 11)
   public static let weightKg = RulerScale(
     range: 30...250, step: 0.1, decimals: 1, midEvery: 5, majorEvery: 10, labelEvery: 10,
-    spacing: 9)
+    spacing: 9, hapticEvery: 10)
 
   /// Number of intervals; ticks are `0...lastIndex`.
   public var lastIndex: Int {
@@ -73,6 +77,11 @@ public struct RulerScale: Hashable, Sendable {
     if absolute.isMultiple(of: majorEvery) { return .major }
     if let midEvery, absolute.isMultiple(of: midEvery) { return .mid }
     return .minor
+  }
+
+  /// Changes each time the value crosses a haptic tick; use it as the haptic trigger.
+  public func hapticStep(for value: Double) -> Int {
+    (baseIndex + index(for: value)) / hapticEvery
   }
 
   public func isLabeled(_ index: Int) -> Bool {
