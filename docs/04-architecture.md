@@ -50,7 +50,7 @@ hateplate/
 
 | Пакет | Відповідальність | Залежить від |
 |---|---|---|
-| `HPCore` | `Meal`, `MealDraft`, `FoodItem`, `Per100`, `Confidence`, `ItemOrigin`, `Product`, `Profile`, `Goals`; BMR/TDEE/норма й БЖВ (Міффлін — Сан-Жеор, як у PWA); валідація; **злиття результатів повторного аналізу з ручними правками**; розбір штрихкодів і GS1 Digital Link; статистика | Foundation |
+| `HPCore` | `Meal`, `MealDraft`, `FoodItem`, `Per100`, `Confidence`, `ItemOrigin`, `Product`, `Profile`, `DailyTargets`, `GoalSafety`; BMR/TDEE/норма й БЖВ (Міффлін — Сан-Жеор, як у PWA); валідація; **злиття результатів повторного аналізу з ручними правками**; розбір штрихкодів і GS1 Digital Link; статистика | Foundation |
 | `HPAI` | `FoodAnalyzer`, `LabelReader`, `BodyAnalyzer`; `RemoteAnalyzer` (URLSession, async/await, тайм-аути, повтори); `ProductLookup` (локальні «Мої продукти» → Open Food Facts); DTO v2; `Mock*`; пізніше `OnDeviceAnalyzer` | HPCore |
 | `HPPersistence` | `@Model`, `VersionedSchema`, `SchemaMigrationPlan`, імпорт PWA, експорт | HPCore |
 | `HPDesign` | кольори, типографіка, кільце, лінійка, картки, тост, тарілка, вібровідгук | — |
